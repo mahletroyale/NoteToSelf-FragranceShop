@@ -5,10 +5,7 @@ import java.util.Scanner;
 public class UserInterface {
 
     private Scanner scanner = new Scanner(System.in);
-    private ReceiptManager receiptManager = new ReceiptManager();
-
-
-
+    private Receipt receiptManager = new Receipt();
     private static final String[] REGULAR_NOTES = {
             "Vanilla",
             "Rose",
