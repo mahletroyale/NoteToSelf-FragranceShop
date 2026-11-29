@@ -108,13 +108,12 @@ public class UserInterface {
         while (ordering) {
 
             System.out.println();
+            if (!order.isEmpty()) {
 
-            System.out.println(
-                    "========== YOUR ORDER ==========");
-
-            System.out.println(order.getSummary());
-
-            System.out.println();
+                System.out.println("========== YOUR ORDER ==========");
+                System.out.println(order.getSummary());
+                System.out.println();
+            }
 
             System.out.println("1) Add Perfume");
             System.out.println("2) Add Body Care");
@@ -127,41 +126,29 @@ public class UserInterface {
             switch (choice) {
 
                 case 1:
-
                     addPerfume(order);
-
                     break;
 
                 case 2:
-
                     addBodyCare(order);
-
                     break;
 
                 case 3:
-
                     addScentedCandle(order);
-
                     break;
 
                 case 4:
-
                     if (checkout(order)) {
-
                         ordering = false;
                     }
-
                     break;
 
                 case 0:
-
                     order.clearOrder();
 
-                    System.out.println(
-                            "Your order has been canceled.");
+                    System.out.println("Your order has been canceled.");
 
                     ordering = false;
-
                     break;
             }
         }
@@ -214,7 +201,6 @@ public class UserInterface {
     }
 
 
-    // CREATE CUSTOM PERFUME
 
     private Perfume createCustomPerfume() {
 
@@ -320,28 +306,28 @@ public class UserInterface {
             case 1:
 
                 return new SignaturePerfume(
-                        "Midnight Muse",
+                        "Over My Dead Body",
                         size,
                         "Woody");
 
             case 2:
 
                 return new SignaturePerfume(
-                        "Vanilla Affair",
+                        "All Love",
                         size,
                         "Gourmand");
 
             case 3:
 
                 return new SignaturePerfume(
-                        "Love Letter",
+                        "Mob Ties",
                         size,
                         "Floral");
 
             default:
 
                 return new SignaturePerfume(
-                        "Sunday Morning",
+                        "Dreams and Nightmares",
                         size,
                         "Fresh");
         }
@@ -405,7 +391,6 @@ public class UserInterface {
     }
 
 
-    // DISPLAY CURRENT NOTES
 
     private void displayCurrentNotes(Perfume perfume) {
 
@@ -535,7 +520,6 @@ public class UserInterface {
     }
 
 
-    // PERSONALIZED ENGRAVING
 
     private void personalizePerfume(Perfume perfume) {
 
@@ -667,7 +651,6 @@ public class UserInterface {
     }
 
 
-    // ADD BODY LOTION
 
     private void addBodyLotion(Order order) {
 
