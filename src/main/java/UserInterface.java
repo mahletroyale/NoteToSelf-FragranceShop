@@ -21,21 +21,16 @@ public class UserInterface {
     public void displayHomeScreen() {
 
         boolean running = true;
-
         while (running) {
 
             System.out.println();
-
             System.out.println("========================================");
-
             System.out.println("          N O T E  T O  S E L F");
             System.out.println("========================================");
-
             System.out.println("1) New Order");
             System.out.println("0) Exit");
 
             int choice = inputHelper.readInt(0, 1);
-
             switch (choice) {
 
                 case 1:
@@ -123,11 +118,8 @@ public class UserInterface {
                 case 0:
 
                     order.clearOrder();
-
                     System.out.println("Your order has been canceled.");
-
                     ordering = false;
-
                     break;
             }
         }
@@ -145,11 +137,8 @@ public class UserInterface {
         }
 
         System.out.println();
-
         System.out.println(product);
-
         System.out.println();
-
         System.out.println("1) Add to Order");
         System.out.println("0) Cancel");
 
@@ -158,9 +147,7 @@ public class UserInterface {
         if (choice == 1) {
 
             order.addProduct(product);
-
             System.out.println();
-
             System.out.println(product.getName() + " has been added!");
 
         } else {
@@ -181,13 +168,10 @@ public class UserInterface {
         }
 
         System.out.println();
-
         System.out.println("========== CHECKOUT ==========");
-
         System.out.println(order.getSummary());
 
         System.out.println();
-
         System.out.println("1) Confirm Order");
         System.out.println("0) Cancel Order");
 
@@ -196,9 +180,7 @@ public class UserInterface {
         if (choice == 0) {
 
             order.clearOrder();
-
-            System.out.println(
-                    "Your order has been canceled.");
+            System.out.println("Your order has been canceled.");
 
             return true;
         }
@@ -210,15 +192,10 @@ public class UserInterface {
             System.out.println();
 
             System.out.println("Order successfully completed!");
-
             System.out.println("Receipt saved to: " + receiptPath);
-
             System.out.println();
-
             System.out.println("Thank you for shopping with Note to Self!");
-
             System.out.println("Your scent. Your story. Your signature.");
-
             order.clearOrder();
 
             return true;
@@ -226,11 +203,8 @@ public class UserInterface {
         } catch (IOException exception) {
 
             System.out.println("Unable to save your receipt.");
-
             System.out.println(exception.getMessage());
-
             System.out.println("Please retry checkout.");
-
             return false;
         }
     }
