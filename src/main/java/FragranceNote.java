@@ -8,7 +8,6 @@ public class FragranceNote {
     private int quantity;
 
     public FragranceNote(String name, String type) {
-
         this(name, type, 1);
     }
 
@@ -18,8 +17,7 @@ public class FragranceNote {
         if (!type.equalsIgnoreCase("Regular")
                 && !type.equalsIgnoreCase("Premium")) {
 
-            throw new IllegalArgumentException(
-                    "Invalid fragrance note type.");
+            throw new IllegalArgumentException("Invalid fragrance note type.");
         }
 
         this.type = type;

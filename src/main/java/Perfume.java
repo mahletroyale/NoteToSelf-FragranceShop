@@ -171,31 +171,26 @@ public class Perfume extends Product {
         details.append("Fragrance notes:\n");
 
         if (notes.isEmpty()) {
-
             details.append("  No additional notes\n");
 
         } else {
 
             for (FragranceNote note : notes) {
-
                 details.append("  - ").append(note).append("\n");
             }
         }
 
         if (engraved) {
-
             details.append("Engraving: ").append(engravingText).append(" (+$5.00)\n");
 
         } else {
             details.append("Engraving: No\n");
         }
-
         return details.toString();
     }
 
     @Override
     public String toString() {
-
         return getDetails() + "Perfume total: $" + getPrice().setScale(2);
     }
 }
