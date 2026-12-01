@@ -1,3 +1,9 @@
+package com.pluralsight.helperclasses;
+import com.pluralsight.products.BodyLotion;
+import com.pluralsight.products.BodyOil;
+import com.pluralsight.products.Product;
+import com.pluralsight.products.ScentedCandle;
+
 public class BodyCareMenu {
 
     private InputHelper inputHelper;
@@ -38,7 +44,7 @@ public class BodyCareMenu {
         System.out.println("1) Body Oil");
         System.out.println("2) Body Lotion");
         System.out.println("3) Body Wash");
-        System.out.println("0) Return to Order");
+        System.out.println("0) Return to com.pluralsight.Order");
 
         while (true) {
 
@@ -61,7 +67,7 @@ public class BodyCareMenu {
                 return selectBodyWash();
 
             } else if (input.equals("0")
-                    || input.equalsIgnoreCase("Return to Order")) {
+                    || input.equalsIgnoreCase("Return to com.pluralsight.Order")) {
 
                 return null;
 
@@ -121,7 +127,7 @@ public class BodyCareMenu {
 
 
 
-    private BodyWash selectBodyWash() {
+    private BodyOil.BodyWash selectBodyWash() {
 
         System.out.println();
 
@@ -140,7 +146,7 @@ public class BodyCareMenu {
 
         int size = selectSize(sizes, prices);
         String scent = inputHelper.chooseOption("Select a body wash scent:", BODY_CARE_SCENTS);
-        return new BodyWash(size, scent);
+        return new BodyOil.BodyWash(size, scent);
     }
 
 

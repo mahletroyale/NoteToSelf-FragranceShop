@@ -1,4 +1,4 @@
-
+package com.pluralsight.products;
 
 public abstract class BodyCareProduct extends Product {
 

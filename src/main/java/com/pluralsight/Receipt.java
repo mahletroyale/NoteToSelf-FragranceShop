@@ -1,3 +1,5 @@
+package com.pluralsight;
+
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -37,7 +39,7 @@ public class Receipt {
 
         if (!receiptFile.createNewFile()) {
 
-            throw new IOException("Receipt already exists. Please retry.");
+            throw new IOException("com.pluralsight.Receipt already exists. Please retry.");
         }
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(receiptFile))) {

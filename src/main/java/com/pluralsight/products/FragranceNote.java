@@ -1,4 +1,4 @@
-
+package com.pluralsight.products;
 
 import java.math.BigDecimal;
 public class FragranceNote {

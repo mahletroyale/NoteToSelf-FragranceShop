@@ -1,3 +1,4 @@
+package com.pluralsight.helperclasses;
 
 import java.util.Scanner;
 

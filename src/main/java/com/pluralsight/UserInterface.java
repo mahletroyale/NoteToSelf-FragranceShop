@@ -1,3 +1,11 @@
+package com.pluralsight;
+
+import com.pluralsight.helperclasses.BodyCareMenu;
+import com.pluralsight.helperclasses.InputHelper;
+import com.pluralsight.helperclasses.PerfumeMenu;
+import com.pluralsight.products.BodyOil;
+import com.pluralsight.products.Product;
+import com.pluralsight.products.ScentedCandle;
 import java.io.IOException;
 import java.util.Scanner;
 
@@ -27,7 +35,7 @@ public class UserInterface {
             System.out.println("========================================");
             System.out.println("          N O T E  T O  S E L F");
             System.out.println("========================================");
-            System.out.println("1) New Order");
+            System.out.println("1) New ");
             System.out.println("0) Exit");
 
             int choice = inputHelper.readInt(0, 1);
@@ -72,11 +80,11 @@ public class UserInterface {
                 System.out.println();
             }
 
-            System.out.println("1) Add Perfume");
+            System.out.println("1) Add products");
             System.out.println("2) Add Body Care");
             System.out.println("3) Add Scented Candle");
             System.out.println("4) Checkout");
-            System.out.println("0) Cancel Order");
+            System.out.println("0) Cancel ");
 
             int choice = inputHelper.readInt(0, 4);
 
@@ -84,35 +92,27 @@ public class UserInterface {
 
                 case 1:
 
-                    Perfume perfume = perfumeMenu.selectPerfume();
-
+                    BodyOil.Perfume perfume = perfumeMenu.selectPerfume();
                     confirmProduct(order, perfume);
-
                     break;
 
                 case 2:
 
                     Product bodyCareProduct = bodyCareMenu.selectBodyCare();
-
                     confirmProduct(order, bodyCareProduct);
-
                     break;
 
                 case 3:
 
                     ScentedCandle candle = bodyCareMenu.selectScentedCandle();
-
                     confirmProduct(order, candle);
-
                     break;
 
                 case 4:
 
                     if (checkout(order)) {
-
                         ordering = false;
                     }
-
                     break;
 
                 case 0:

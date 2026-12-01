@@ -1,4 +1,6 @@
-public class SignaturePerfume extends Perfume {
+package com.pluralsight.products;
+
+public class SignaturePerfume extends BodyOil.Perfume {
     public SignaturePerfume(String name, int size, String fragranceFamily) {
         super(name, size, fragranceFamily);
         addPresetNotes();

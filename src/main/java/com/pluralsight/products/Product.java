@@ -1,3 +1,6 @@
+package com.pluralsight.products;
+import com.pluralsight.Price;
+
 import java.math.BigDecimal;
 
 public abstract class Product implements Price {

@@ -1,3 +1,4 @@
+package com.pluralsight;
 
 public class FragranceShop {
 
