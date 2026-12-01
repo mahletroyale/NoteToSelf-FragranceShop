@@ -32,19 +32,15 @@ public class BodyCareMenu {
     public Product selectBodyCare() {
 
         System.out.println();
-
         System.out.println("========== BODY CARE COLLECTION ==========");
-
         System.out.println();
-
         System.out.println("Complete your fragrance experience.");
-
         System.out.println();
 
         System.out.println("1) Body Oil");
         System.out.println("2) Body Lotion");
         System.out.println("3) Body Wash");
-        System.out.println("0) Return to com.pluralsight.Order");
+        System.out.println("0) Return to Order");
 
         while (true) {
 
@@ -67,7 +63,7 @@ public class BodyCareMenu {
                 return selectBodyWash();
 
             } else if (input.equals("0")
-                    || input.equalsIgnoreCase("Return to com.pluralsight.Order")) {
+                    || input.equalsIgnoreCase("Return to Order")) {
 
                 return null;
 

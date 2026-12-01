@@ -80,7 +80,7 @@ public class UserInterface {
                 System.out.println();
             }
 
-            System.out.println("1) Add products");
+            System.out.println("1) Add Perfume");
             System.out.println("2) Add Body Care");
             System.out.println("3) Add Scented Candle");
             System.out.println("4) Checkout");
