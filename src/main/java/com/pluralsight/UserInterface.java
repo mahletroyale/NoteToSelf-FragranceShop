@@ -35,7 +35,7 @@ public class UserInterface {
             System.out.println("========================================");
             System.out.println("          N O T E  T O  S E L F");
             System.out.println("========================================");
-            System.out.println("1) New ");
+            System.out.println("1) New Order");
             System.out.println("0) Exit");
 
             int choice = inputHelper.readInt(0, 1);
