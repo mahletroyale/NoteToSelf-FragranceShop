@@ -37,7 +37,7 @@ public class InputHelper {
     public int readChoice(String[] options, String[] alternativeNames) {
 
         while (true) {
-            System.out.print("Enter your selection (name or number): ");
+            System.out.print("Enter your selection: ");
 
             String input = scanner.nextLine().trim();
             for (int optionIndex = 0;

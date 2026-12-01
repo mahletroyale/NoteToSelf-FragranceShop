@@ -25,17 +25,14 @@ public class FragranceNote {
     }
 
     public String getName() {
-
         return name;
     }
 
     public String getType() {
-
         return type;
     }
 
     public int getQuantity() {
-
         return quantity;
     }
 
@@ -43,15 +40,13 @@ public class FragranceNote {
 
         if (quantity < 1) {
 
-            throw new IllegalArgumentException(
-                    "Quantity must be at least 1.");
+            throw new IllegalArgumentException("Quantity must be at least 1.");
         }
 
         this.quantity = quantity;
     }
 
     // Calculates price of fragrance notes
-
     public BigDecimal getPrice() {
         if (type.equalsIgnoreCase("Regular")) {
             return new BigDecimal("0.00");

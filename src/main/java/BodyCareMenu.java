@@ -1,10 +1,6 @@
 public class BodyCareMenu {
 
     private InputHelper inputHelper;
-
-
-
-
     private static final String[] BODY_CARE_SCENTS = {
 
             "Vanilla",
@@ -14,9 +10,6 @@ public class BodyCareMenu {
             "Amber"
     };
 
-
-
-
     private static final String[] CANDLE_SCENTS = {
 
             "Vanilla Dream",
@@ -25,15 +18,10 @@ public class BodyCareMenu {
             "Sunday Morning"
     };
 
-
-
-
     public BodyCareMenu(InputHelper inputHelper) {
 
         this.inputHelper = inputHelper;
     }
-
-
 
     public Product selectBodyCare() {
 
@@ -89,13 +77,10 @@ public class BodyCareMenu {
     private BodyOil selectBodyOil() {
 
         System.out.println();
-
         System.out.println("========== BODY OIL ==========");
-
         System.out.println("Layer your fragrance with a scented body oil.");
 
         int[] sizes = {30, 60, 100};
-
         String[] prices = {
 
                 "12.00",
@@ -114,9 +99,7 @@ public class BodyCareMenu {
     private BodyLotion selectBodyLotion() {
 
         System.out.println();
-
         System.out.println("========== BODY LOTION ==========");
-
         System.out.println("Moisturize your skin with a complementary scent.");
 
         int[] sizes = {50, 100, 200};
@@ -176,7 +159,6 @@ public class BodyCareMenu {
              sizeIndex++) {
 
             sizeOptions[sizeIndex] = sizes[sizeIndex] + " mL";
-
             System.out.println(
                     (sizeIndex + 1) + ") " + sizeOptions[sizeIndex] + " - $" + prices[sizeIndex]);
         }

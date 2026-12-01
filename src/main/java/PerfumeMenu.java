@@ -83,9 +83,6 @@ public class PerfumeMenu {
         System.out.println("====== CREATE YOUR SIGNATURE SCENT ======");
 
         System.out.println();
-        System.out.println("Choose your fragrance family:");
-
-        System.out.println();
         System.out.println("1) Floral");
         System.out.println("   Soft, romantic and flower-inspired.");
 
@@ -106,11 +103,8 @@ public class PerfumeMenu {
         System.out.println();
 
         int familyChoice = inputHelper.readChoice(FRAGRANCE_FAMILIES);
-
         String fragranceFamily = FRAGRANCE_FAMILIES[familyChoice - 1];
-
         int size = selectPerfumeSize();
-
         return new Perfume(size, fragranceFamily);
     }
 
@@ -302,46 +296,79 @@ public class PerfumeMenu {
     private void addRegularNote(Perfume perfume) {
 
         System.out.println();
-
         System.out.println("Regular fragrance notes are included.");
 
         String noteName = inputHelper.chooseOption("Select a regular fragrance note:", REGULAR_NOTES);
 
         System.out.println();
-        System.out.println("Enter desired quantity (1-5):");
+        System.out.println("How prominent would you like " + noteName + " to be in your fragrance?");
+        System.out.println("1) Subtle");
+        System.out.println("2) Mild");
+        System.out.println("3) Balanced");
+        System.out.println("4) Pronounced");
+        System.out.println("5) Dominant");
 
-        System.out.println("Extra regular notes are free.");
+        System.out.println();
+        System.out.println("All levels are included at no additional cost.");
+        System.out.println("This applies to a single perfume bottle.");
 
-        int quantity = inputHelper.readInt(1, 5);
+        String[] intensityOptions = {
+                "Subtle",
+                "Mild",
+                "Balanced",
+                "Pronounced",
+                "Dominant"
+        };
+
+        int quantity = inputHelper.readChoice(intensityOptions);
 
         FragranceNote note = new FragranceNote(noteName, "Regular", quantity);
-
         perfume.addNote(note);
-
-        System.out.println(noteName + " has been added!");
+        System.out.println(noteName + " has been added at level " + quantity + "!");
     }
 
     private void addPremiumNote(Perfume perfume) {
 
         System.out.println();
-
-        System.out.println("Premium fragrance notes cost $5.00 each.");
-
-        System.out.println("Extra quantities cost $2.50 each.");
+        System.out.println("Premium fragrance notes start at $5.00.");
+        System.out.println("Each additional portion costs $2.50.");
 
         String noteName = inputHelper.chooseOption("Select a premium fragrance note:", PREMIUM_NOTES);
 
         System.out.println();
+        System.out.println("Selected fragrance note: " + noteName);
 
-        System.out.println("Enter desired quantity (1-5):");
+        System.out.println();
+        System.out.println("How prominent would you like " + noteName + " to be in your fragrance?");
 
-        int quantity = inputHelper.readInt(1, 5);
+        System.out.println("1) Subtle - $5.00");
+        System.out.println("2) Mild - $7.50");
+        System.out.println("3) Balanced - $10.00");
+        System.out.println("4) Pronounced - $12.50");
+        System.out.println("5) Dominant - $15.00");
+        System.out.println();
+        System.out.println("This applies to a single perfume bottle.");
 
-        FragranceNote note = new FragranceNote(noteName, "Premium", quantity);
+        String[] intensityOptions = {
+                "Subtle",
+                "Mild",
+                "Balanced",
+                "Pronounced",
+                "Dominant"
+        };
+
+        int quantity = inputHelper.readChoice(intensityOptions);
+
+        FragranceNote note = new FragranceNote(
+                noteName,
+                "Premium",
+                quantity);
 
         perfume.addNote(note);
 
-        System.out.println(noteName + " has been added!");
+        System.out.println(noteName
+                + " has been added at level "
+                + quantity + "!");
     }
 
 
@@ -371,7 +398,7 @@ public class PerfumeMenu {
 
         while (true) {
 
-            String input = inputHelper.readLine("Enter your selection (name or number): ");
+            String input = inputHelper.readLine("Enter your selection:  ");
 
             if (input.equals("0") || input.equalsIgnoreCase("Cancel")) {
                 return;
