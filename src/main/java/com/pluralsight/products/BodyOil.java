@@ -7,7 +7,6 @@ public class BodyOil extends BodyCareProduct {
     public BodyOil(int size, String scent) {
 
         super("Body Oil", size, scent);
-
         if (size != 30 && size != 60 && size != 100) {
             throw new IllegalArgumentException("Invalid body oil size.");
         }
@@ -121,19 +120,16 @@ public class BodyOil extends BodyCareProduct {
         }
 
         public void setFragranceFamily(String fragranceFamily) {
-
             this.fragranceFamily = fragranceFamily;
         }
 
         public void setConcentration(String concentration) {
-
             this.concentration = concentration;
         }
 
         public void setEngraving(String engravingText) {
 
             this.engravingText = engravingText.trim();
-
             this.engraved = !this.engravingText.isEmpty();
         }
 
@@ -150,14 +146,12 @@ public class BodyOil extends BodyCareProduct {
                     return;
                 }
             }
-
             notes.add(newNote);
         }
 
         public void removeNote(int noteIndex) {
 
             if (noteIndex >= 0 && noteIndex < notes.size()) {
-
                 notes.remove(noteIndex);
             }
         }
@@ -165,9 +159,7 @@ public class BodyOil extends BodyCareProduct {
         // Calculates perfume prices based on size
 
         public BigDecimal getBasePrice() {
-
             if (size == 30) {
-
                 return new BigDecimal("30.00");
 
             } else if (size == 50) {

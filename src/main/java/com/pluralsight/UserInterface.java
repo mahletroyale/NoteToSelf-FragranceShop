@@ -69,9 +69,7 @@ public class UserInterface {
             System.out.println();
             // Only display order summary after a product has been added
             if (!order.isEmpty()) {
-                System.out.println(
-                        "========== YOUR ORDER ==========");
-
+                System.out.println("========== YOUR ORDER ==========");
                 System.out.println(order.getSummary());
                 System.out.println();
             }
@@ -128,7 +126,6 @@ public class UserInterface {
         // Customer returned without selecting a product
 
         if (product == null) {
-
             return;
         }
 
@@ -147,7 +144,6 @@ public class UserInterface {
             System.out.println(product.getName() + " has been added!");
 
         } else {
-
             System.out.println("Product selection canceled.");
         }
     }
