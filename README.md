@@ -1,7 +1,5 @@
 # Note to Self 🧴
 
-**Because no one should smell exactly like you.**
-
 A Java fragrance shop built around the idea that fragrance is personal! I wanted to create an application where customers could do more than select a perfume off a shelf. They can choose an existing fragrance, create their own scent, personalize their bottle, and find complementary products to build an entire fragrance routine.
 
 The project has both a console application and a graphical user interface (GUI) built using Java Swing. Both versions use the same underlying product classes, pricing logic, order management, and receipt generation.
