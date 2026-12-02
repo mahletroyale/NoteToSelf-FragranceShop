@@ -1,4 +1,4 @@
-# Note to Self 🧴
+# Note to Self 🧴✨
 
 A Java fragrance shop built around the idea that fragrance is personal! I wanted to create an application where customers could do more than select a perfume off a shelf. They can choose an existing fragrance, create their own scent, personalize their bottle, and find complementary products to build an entire fragrance routine.
 
