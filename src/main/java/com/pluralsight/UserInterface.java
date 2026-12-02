@@ -63,20 +63,16 @@ public class UserInterface {
     }
 
     public void displayOrderScreen(Order order) {
-
         boolean ordering = true;
         while (ordering) {
 
             System.out.println();
-
             // Only display order summary after a product has been added
-
             if (!order.isEmpty()) {
                 System.out.println(
                         "========== YOUR ORDER ==========");
 
                 System.out.println(order.getSummary());
-
                 System.out.println();
             }
 

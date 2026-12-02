@@ -11,19 +11,15 @@ public class Order {
     public Order() {
         products = new ArrayList<>();
     }
-
     public ArrayList<Product> getProducts() {
         return new ArrayList<>(products);
     }
-
     public void addProduct(Product product) {
         products.add(product);
     }
-
     public boolean isEmpty() {
         return products.isEmpty();
     }
-
     public int getProductCount() {
         return products.size();
     }
@@ -41,7 +37,6 @@ public class Order {
     public void clearOrder() {
         products.clear();
     }
-
     public String getSummary() {
 
         StringBuilder summary = new StringBuilder();
@@ -51,16 +46,9 @@ public class Order {
         } else {
 
             int itemNumber = 1;
-
             for (Product product : products) {
-
-                summary.append(itemNumber)
-                        .append(") ")
-                        .append(product)
-                        .append("\n");
-
-                summary.append(
-                        "--------------------------------\n");
+                summary.append(itemNumber).append(") ").append(product).append("\n");
+                summary.append("--------------------------------\n");
 
                 itemNumber++;
             }
