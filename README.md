@@ -1,5 +1,7 @@
 # Note to Self 🧴✨
 
+**Because no one should smell exactly like you.**
+
 A Java fragrance shop built around the idea that fragrance is personal! I wanted to create an application where customers could do more than select a perfume off a shelf. They can choose an existing fragrance, create their own scent, personalize their bottle, and find complementary products to build an entire fragrance routine.
 
 The project has both a console application and a graphical user interface (GUI) built using Java Swing. Both versions use the same underlying product classes, pricing logic, order management, and receipt generation.
@@ -9,6 +11,7 @@ The project has both a console application and a graphical user interface (GUI) 
 - **Create a custom perfume.** Choose a floral, woody, gourmand, or fresh fragrance family, select a bottle size, and build your own combination of fragrance notes.
 - **Shop the Signature Collection.** Choose from Over My Dead Body, All Love, Mob Ties, or Dreams and Nightmares. Each perfume comes with its own combination of fragrance notes.
 - **Customize fragrance notes.** Add regular or premium notes, choose how prominent each note should be, and remove unwanted notes when building a fragrance.
+- **Change your mind while customizing.** Select `9` during fragrance-note customization in the console to abandon the perfume and return to the order menu without adding it.
 - **Choose your fragrance strength.** Select Eau de Cologne, Eau de Toilette, Eau de Parfum, or Parfum. Eau de Parfum is the recommended option.
 - **Personalize your perfume bottle.** Add a name, initials, meaningful date, or personal message for an additional $5. In the graphical interface, the engraving appears on the perfume bottle as the customer types.
 - **Shop body care.** Choose a body oil, body lotion, or body wash, then select a size and scent to complement your fragrance.
@@ -75,8 +78,9 @@ THE FRAGRANCE BAR
 FRAGRANCE NOTES
 1  Add Regular Fragrance Note
 2  Add Premium Fragrance Note
-3  Remove Fragrance Note
+3  Remove Fragrance Note (when notes exist)
 0  Finish Customizing Notes
+9  Return to Main Menu (cancels perfume selection and returns to Order)
 
 BODY CARE COLLECTION
 1  Body Oil
@@ -88,6 +92,8 @@ CHECKOUT
 1  Confirm Order
 0  Cancel Order
 ```
+
+In the console, customers can modify the preset notes of signature perfumes. In the graphical storefront, signature perfumes retain their preset blends while custom perfumes have editable notes.
 
 The graphical version organizes these options into the following navigation sections:
 
@@ -152,7 +158,7 @@ I separated the products, helper classes, and graphical interface into their own
 | BodyCareProduct | Abstract parent class for body-care products that share a size and scent. |
 | BodyOil | Stores body oil information and calculates its price based on size. |
 | BodyOil.BodyWash | Represents body wash and calculates its price based on size. |
-| BodyOil.Perfume | Stores perfume size, fragrance family, concentration, notes, and engraving, and calculates the total price. |
+| Perfume | Stores perfume size, fragrance family, concentration, notes, and engraving, and calculates the total price. |
 | BodyLotion | Represents body lotion and calculates its price based on size. |
 | SignaturePerfume | Extends Perfume and automatically adds the preset notes for each signature fragrance. |
 | FragranceNote | Stores a fragrance note's name, type, and quantity, and calculates its additional cost. |
@@ -182,18 +188,39 @@ I also created helper classes for the console menus and input validation. Separa
 
 ## Lessons Learned
 
-Object-oriented programming and code organization
+### Menu navigation and changing your mind
+
+One thing I did not initially account for was a customer changing their mind halfway through creating a perfume. I had spent so much time thinking about the order in which the customer would choose a fragrance family, bottle size, notes, strength, and engraving that I forgot to consider what would happen if they no longer wanted the perfume. They could get partway through the process and feel like they had to finish it just to get back to the other products.
+
+I added a `9) Return to Main Menu` option in the fragrance notes menu. The `customizeFragranceNotes()` method returns `false` when the customer cancels, which tells `selectPerfume()` to return `null` instead of a perfume. In `UserInterface`, the `confirmProduct()` method checks for `null` before asking the customer to add anything to the order. This takes the customer back to the order menu without adding the unfinished perfume or removing products they had already selected.
+
+That was a good lesson in how methods communicate with each other. Adding a menu option by itself was not enough; the cancellation also had to be communicated back through the methods that called it. I would still like to give customers a consistent back or cancel option at every stage, including bottle size, strength, and engraving, instead of only certain screens.
+
+### Thinking from the customer's perspective
+
+Another small detail I initially overlooked was when to display the order summary. Showing an empty order before a customer had even selected a product felt unnecessary. I changed the order menu to check whether the order is empty before displaying the summary. I also made product selection separate from confirmation so customers can review a product before committing to it.
+
+I also realized that the word quantity could be confusing when a customer was selecting fragrance notes. Someone might think they were buying several bottles rather than choosing how prominent a note should be within one bottle. I used descriptions such as Subtle, Mild, Balanced, Pronounced, and Dominant and clarified that the selection applies to a single perfume bottle.
+
+Similarly, I included explanations of fragrance strengths and a recommendation for customers who are not familiar with perfume terminology. These changes taught me that the wording of a prompt is just as important as whether the code accepts the correct input.
+
+I realized that because I had built the application, I already knew what every menu option meant and what would happen next. A first-time customer would not have that same understanding. Moving forward, I want to be more intentional about testing my applications from the perspective of someone who has never seen them before.
+
+### Object-oriented programming and code organization
 
 One of the biggest challenges was figuring out how the different classes should relate to one another. At first, it was tempting to put everything related to a product in one place. However, perfumes and body-care products have different customization options, and I wanted the code to reflect those differences without repeating the same logic unnecessarily.
 
 Using abstract classes, inheritance, interfaces, and method overriding helped me understand how to build on existing code instead of starting from scratch for every product.
 
-One area I would improve is the current organization of `Perfume` and `BodyWash`. They are nested inside `BodyOil`, even though neither is conceptually a type of body oil. In the future, I would give each product its own Java file to make the relationships between classes clearer.
+In the updated project, `Perfume` has its own Java file. `BodyWash` is still a nested class inside `BodyOil`, even though a body wash is not conceptually a type of body oil. In the future, I would move it into its own file to make the product structure more consistent.
+
+After receiving feedback about the size of my console interface, I separated perfume selection, body care selection, and input validation into helper classes. I also organized the project into packages so it would be easier to locate related classes.
+
+This helped me understand that code organization is not just about making a project look cleaner. Giving each class a specific responsibility makes it easier to locate problems, make changes, and introduce new features without affecting unrelated parts of the application.
 
 I would also break the graphical `Interface` class into smaller classes that are responsible for individual screens and product illustrations. Although keeping everything together works for this version of the application, it could become more difficult to maintain as additional features are introduced.
 
-
-User experience and visual design
+### User experience and visual design
 
 Another challenge was moving beyond a functional console application and thinking about what a real customer would experience.
 
@@ -201,13 +228,19 @@ Not everyone who shops for perfume understands the difference between fragrance 
 
 Creating the graphical interface pushed me to think more carefully about the application's layout, navigation, and overall appearance.
 
-One creative part of this project was designing the product illustrations directly in Java. I originally used the same perfume bottle illustration for multiple products, but I realized that a body lotion, body oil, body wash, and scented candle should each have their own appearance.
+One creative part of this project was designing the product illustrations directly in Java. I originally used the same perfume bottle illustration for multiple products, but I realized that a body lotion, body oil, body wash, and scented candle should each have their own appearance. It did not make sense for a customer to select a scented candle and see an illustration of a perfume bottle.
 
-I also had to adjust the size of the product cards and illustrations because some of the products initially extended beyond the application window. This reminded me that an interface can look visually appealing while still being inconvenient to use if the layout is not designed carefully.
+I also wanted the Body & Home collection to display all four products together rather than represent the entire collection with a single bottle. This made the storefront more representative of what customers could actually purchase.
 
-Live perfume engraving
+I had to adjust the size of the product cards and illustrations because some of the products initially extended beyond the application window. Customers had to scroll horizontally to see the entire collection, which was not the experience I wanted.
+
+This reminded me that an interface can look visually appealing while still being inconvenient to use if the layout is not designed carefully. Visual design is not just about making an application look pretty. It is also about making information accessible and helping customers understand what they can do.
+
+### Live perfume engraving
 
 One feature I particularly enjoyed creating was the live perfume engraving preview. I wanted customers to see what their personalized bottle would look like before adding it to their order.
+
+Initially, engraving was simply a text-based customization option. Although the application could store the engraving and calculate its additional cost, the customer could not actually see what their personalized bottle would look like.
 
 The graphical interface uses a `DocumentListener` to detect changes in the engraving text field. Whenever the customer types or removes a character, the application updates the perfume's engraving information and repaints the bottle illustration.
 
@@ -215,25 +248,41 @@ This allows the customer to see their name appear directly on the perfume bottle
 
 It helped me understand event-driven programming and how a graphical application can respond immediately to user actions instead of waiting for the customer to complete an entire menu selection.
 
-Risks and future improvements
+### Runtime and efficiency
+
+The `Order` class calculates the total price by going through every product in its ArrayList and adding up its price. This operation has a time complexity of O(n), where n represents the number of products in the order.
+
+Adding a fragrance note also involves searching through the existing notes to determine whether the customer has already selected that note. If the note already exists, the program increases its quantity instead of adding a duplicate entry.
+
+This search has a time complexity of O(n), where n represents the number of fragrance notes in the perfume. Adding multiple notes can become less efficient as the fragrance profile grows because the application may repeatedly search through the same list.
+
+For a small fragrance shop, this approach works well because customers are unlikely to have hundreds of fragrance notes or products in a single order. However, if the application eventually supported a much larger fragrance catalog, I could explore using a HashMap to look up existing fragrance notes more efficiently.
+
+This project helped me understand that choosing a data structure is not just about finding the fastest option, but also considering the size and needs of the application.
+
+### Risks and future improvements
 
 Because the current order is stored in memory, closing the application before checkout means the customer loses their selections.
 
-Receipts are also stored locally as text files, which could be accidentally edited or deleted. Since receipt names use timestamps accurate to the second, two receipts generated in the same second could potentially have the same name.
+Receipts are also stored locally as text files, which could be accidentally edited or deleted. Since receipt names use timestamps accurate to the second, two receipts generated in the same second could potentially have the same name. The current code detects this and asks the customer to retry rather than overwriting an existing receipt.
 
 If I continued developing this application, I would explore using a database to store products, customer information, and completed orders more reliably. I would also introduce unique order IDs and allow customers to remove individual products from their shopping bag without having to cancel their entire order.
 
-Another area I would improve is testing. I would like to create more automated tests for product pricing, fragrance note quantities, engraving, and receipt generation. This would help ensure that adding new products or customization options does not unintentionally affect existing functionality.
+Another improvement would be allowing customers to return to previous customization steps without losing everything they had already selected. For example, a customer might want to change their bottle size after choosing their fragrance notes. They should not necessarily have to start over just to make one adjustment.
+
+I would also like to create more automated tests for product pricing, fragrance note quantities, engraving, cancellation, and receipt generation. This would help ensure that adding new products or customization options does not unintentionally affect existing functionality.
 
 The application currently simulates the shopping and checkout experience. It does not process real payments or manufacture fragrances.
 
-## What I learned
+### What I learned
 
-My biggest takeaway is that object-oriented programming is not just about creating a certain number of classes. It is about understanding what each class is responsible for, how the classes work together, and how the application can grow without becoming difficult to maintain.
+My biggest takeaway is that building an application is not just about getting the code to work. It is also about accounting for how people might interact with it, especially when they do something I did not originally anticipate.
+
+When I first started this project, I focused heavily on the happy path: a customer selects a perfume, customizes it, adds it to their order, and checks out. However, customers might change their minds, misunderstand a question, enter an unexpected value, or want to return to a previous step. These situations are just as important to consider as the intended workflow.
 
 This project helped me become more comfortable working with inheritance, abstract classes, interfaces, polymorphism, method overriding, ArrayLists, input validation, file handling, and graphical user interfaces.
 
-It also pushed me to think beyond just meeting the project requirements. I started considering how someone who had never seen the application before would navigate it, what information they would need, and how I could make the experience feel more intuitive.
+It also helped me understand that object-oriented programming is not just about creating a certain number of classes. It is about understanding what each class is responsible for, how the classes work together, and how the application can grow without becoming difficult to maintain.
 
 One of my favorite parts of this project was finding a way to connect technical concepts to something creative and personal. From developing the signature fragrances to creating the live engraving preview, I enjoyed having the opportunity to make decisions that influenced both how the application worked and how it felt to use.
 
