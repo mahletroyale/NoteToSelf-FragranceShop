@@ -248,9 +248,6 @@ Receipts are also stored locally as text files, which could be accidentally edit
 
 If I continued developing this application, I would explore using a database to store products, customer information, and completed orders more reliably. I would also introduce unique order IDs and allow customers to remove individual products from their shopping bag without having to cancel their entire order.
 
-Moving BodyWash into its own file also reminded me to test both interfaces after changing shared product classes. The console creates the correct body wash, but the GUI currently falls through to the candle case. I would add the missing switch case and test the product type, size, price, and receipt in both interfaces.
-
-Another area I would improve is testing. I would like to create more automated tests for product pricing, fragrance note quantities, engraving, and receipt generation. This would help ensure that adding new products or customization options does not unintentionally affect existing functionality.
 
 The application currently simulates the shopping and checkout experience. It does not process real payments or manufacture fragrances.
 
