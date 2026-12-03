@@ -74,8 +74,11 @@ public class PerfumeMenu {
             perfume = selectSignaturePerfume();
         }
 
-        customizeFragranceNotes(perfume);
+        if (!customizeFragranceNotes(perfume)) {
+            return null;
+        }
         selectConcentration(perfume);
+
         personalizePerfume(perfume);
         System.out.println();
         System.out.println("========== YOUR CREATION ==========");
@@ -227,54 +230,56 @@ public class PerfumeMenu {
 
 
 
-    private void customizeFragranceNotes(Perfume perfume) {
+    private boolean customizeFragranceNotes(Perfume perfume) {
 
-        boolean customizing = true;
-
-        while (customizing) {
-
+        while (true) {
             System.out.println();
-
             System.out.println("========== FRAGRANCE NOTES ==========");
 
             displayCurrentNotes(perfume);
-
             System.out.println();
-
             System.out.println("1) Add Regular Fragrance Note");
-
             System.out.println("2) Add Premium Fragrance Note");
 
-            System.out.println("3) Remove Fragrance Note");
-
+            if (!perfume.getNotes().isEmpty()) {
+                System.out.println("3) Remove Fragrance Note");
+            }
             System.out.println("0) Finish Customizing Notes");
+            System.out.println("9) Return to Main Menu");
 
-            int choice = inputHelper.readInt(0, 3);
+            int choice = inputHelper.readInt(0, 9);
             switch (choice) {
 
                 case 1:
-
                     addRegularNote(perfume);
-
                     break;
 
                 case 2:
-
                     addPremiumNote(perfume);
-
                     break;
 
                 case 3:
-
-                    removeFragranceNote(perfume);
-
+                    if (!perfume.getNotes().isEmpty()) {
+                        removeFragranceNote(perfume);
+                    } else {
+                        System.out.println("There are no notes to remove.");
+                    }
                     break;
 
                 case 0:
+                    if (perfume.getNotes().isEmpty()) {
+                        System.out.println("Please add at least one fragrance note.");
+                        break;
+                    }
 
-                    customizing = false;
+                    return true;
 
-                    break;
+                case 9:
+                    System.out.println("Perfume customization canceled.");
+                    return false;
+
+                default:
+                    System.out.println("Invalid selection. Please try again.");
             }
         }
     }
