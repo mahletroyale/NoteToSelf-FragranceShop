@@ -3,7 +3,7 @@ package com.pluralsight;
 import com.pluralsight.helperclasses.BodyCareMenu;
 import com.pluralsight.helperclasses.InputHelper;
 import com.pluralsight.helperclasses.PerfumeMenu;
-import com.pluralsight.products.BodyOil;
+import com.pluralsight.products.Perfume;
 import com.pluralsight.products.Product;
 import com.pluralsight.products.ScentedCandle;
 import java.io.IOException;
@@ -86,7 +86,7 @@ public class UserInterface {
 
                 case 1:
 
-                    BodyOil.Perfume perfume = perfumeMenu.selectPerfume();
+                    Perfume perfume = perfumeMenu.selectPerfume();
                     confirmProduct(order, perfume);
                     break;
 

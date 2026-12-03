@@ -284,7 +284,7 @@ public class Interface extends JFrame {
 
     private void perfume(int index) {
         boolean isSignature = index >= 0;
-        BodyOil.Perfume product = isSignature ? new SignaturePerfume(names[index], 30, families[index]) : new BodyOil.Perfume(30, "Floral");
+        Perfume product = isSignature ? new SignaturePerfume(names[index], 30, families[index]) : new Perfume(30, "Floral");
         String title = isSignature ? names[index] : "Compose your scent";
         String subtitle = isSignature
                 ? "A ready-made signature perfume with optional size changes and engraving."

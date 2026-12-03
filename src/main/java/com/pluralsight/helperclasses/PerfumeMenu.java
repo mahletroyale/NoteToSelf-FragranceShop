@@ -1,7 +1,7 @@
 package com.pluralsight.helperclasses;
 
-import com.pluralsight.products.BodyOil;
 import com.pluralsight.products.FragranceNote;
+import com.pluralsight.products.Perfume;
 import com.pluralsight.products.SignaturePerfume;
 
 import java.util.ArrayList;
@@ -53,7 +53,7 @@ public class PerfumeMenu {
 
 
 
-    public BodyOil.Perfume selectPerfume() {
+    public Perfume selectPerfume() {
 
         System.out.println();
         System.out.println("========== THE FRAGRANCE BAR ==========");
@@ -66,7 +66,7 @@ public class PerfumeMenu {
             return null;
         }
 
-        BodyOil.Perfume perfume;
+        Perfume perfume;
         if (choice == 1) {
             perfume = createCustomPerfume();
 
@@ -82,7 +82,7 @@ public class PerfumeMenu {
         return perfume;
     }
 
-    private BodyOil.Perfume createCustomPerfume() {
+    private Perfume createCustomPerfume() {
 
         System.out.println();
 
@@ -111,7 +111,7 @@ public class PerfumeMenu {
         int familyChoice = inputHelper.readChoice(FRAGRANCE_FAMILIES);
         String fragranceFamily = FRAGRANCE_FAMILIES[familyChoice - 1];
         int size = selectPerfumeSize();
-        return new BodyOil.Perfume(size, fragranceFamily);
+        return new Perfume(size, fragranceFamily);
     }
 
 
@@ -155,7 +155,7 @@ public class PerfumeMenu {
     }
 
 
-    private BodyOil.Perfume selectSignaturePerfume() {
+    private Perfume selectSignaturePerfume() {
 
         System.out.println();
         System.out.println("========== SIGNATURE COLLECTION ==========");
@@ -227,7 +227,7 @@ public class PerfumeMenu {
 
 
 
-    private void customizeFragranceNotes(BodyOil.Perfume perfume) {
+    private void customizeFragranceNotes(Perfume perfume) {
 
         boolean customizing = true;
 
@@ -280,7 +280,7 @@ public class PerfumeMenu {
     }
 
 
-    private void displayCurrentNotes(BodyOil.Perfume perfume) {
+    private void displayCurrentNotes(Perfume perfume) {
 
         ArrayList<FragranceNote> notes = perfume.getNotes();
 
@@ -299,7 +299,7 @@ public class PerfumeMenu {
     }
 
 
-    private void addRegularNote(BodyOil.Perfume perfume) {
+    private void addRegularNote(Perfume perfume) {
 
         System.out.println();
         System.out.println("Regular fragrance notes are included.");
@@ -333,7 +333,7 @@ public class PerfumeMenu {
         System.out.println(noteName + " has been added at level " + quantity + "!");
     }
 
-    private void addPremiumNote(BodyOil.Perfume perfume) {
+    private void addPremiumNote(Perfume perfume) {
 
         System.out.println();
         System.out.println("Premium fragrance notes start at $5.00.");
@@ -379,7 +379,7 @@ public class PerfumeMenu {
 
 
 
-    private void removeFragranceNote(BodyOil.Perfume perfume) {
+    private void removeFragranceNote(Perfume perfume) {
 
         ArrayList<FragranceNote> notes = perfume.getNotes();
 
@@ -433,7 +433,7 @@ public class PerfumeMenu {
     }
 
 
-    private void selectConcentration(BodyOil.Perfume perfume) {
+    private void selectConcentration(Perfume perfume) {
 
         System.out.println();
 
@@ -552,7 +552,7 @@ public class PerfumeMenu {
 
 
 
-    private void personalizePerfume(BodyOil.Perfume perfume) {
+    private void personalizePerfume(Perfume perfume) {
 
         System.out.println();
 
