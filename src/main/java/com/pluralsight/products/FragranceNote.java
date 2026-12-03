@@ -10,7 +10,6 @@ public class FragranceNote {
     public FragranceNote(String name, String type) {
         this(name, type, 1);
     }
-
     public FragranceNote(String name, String type, int quantity) {
 
         this.name = name;

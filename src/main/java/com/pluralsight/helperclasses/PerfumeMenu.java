@@ -57,9 +57,9 @@ public class PerfumeMenu {
 
         System.out.println();
         System.out.println("========== THE FRAGRANCE BAR ==========");
-        System.out.println("1) Create Custom products.BodyOil.Perfume");
+        System.out.println("1) Create Custom Perfume");
         System.out.println("2) Shop Signature Perfumes");
-        System.out.println("0) Return to com.pluralsight.Order");
+        System.out.println("0) Return to Order");
 
         int choice = inputHelper.readInt(0, 2);
         if (choice == 0) {

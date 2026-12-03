@@ -76,8 +76,6 @@ public class InputHelper {
         return options[choice - 1];
     }
 
-    // Validate text input
-
     public String readText(String message, int minimumLength, int maximumLength) {
 
         while (true) {
