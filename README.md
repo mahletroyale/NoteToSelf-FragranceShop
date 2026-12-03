@@ -260,5 +260,3 @@ This project helped me become more comfortable working with inheritance, abstrac
 It also pushed me to think beyond just meeting the project requirements. I started considering how someone who had never seen the application before would navigate it, what information they would need, and how I could make the experience feel more intuitive.
 
 One of my favorite parts of this project was finding a way to connect technical concepts to something creative and personal. From developing the signature fragrances to creating the live engraving preview, I enjoyed having the opportunity to make decisions that influenced both how the application worked and how it felt to use.
-
-To me, that is what makes Note to Self more than just a shopping application. It gives customers an opportunity to create something that feels like their own.
