@@ -1,8 +1,5 @@
 package com.pluralsight.helperclasses;
-import com.pluralsight.products.BodyLotion;
-import com.pluralsight.products.BodyOil;
-import com.pluralsight.products.Product;
-import com.pluralsight.products.ScentedCandle;
+import com.pluralsight.products.*;
 
 public class BodyCareMenu {
 
@@ -123,7 +120,7 @@ public class BodyCareMenu {
 
 
 
-    private BodyOil.BodyWash selectBodyWash() {
+    private BodyWash selectBodyWash() {
 
         System.out.println();
 
@@ -142,7 +139,7 @@ public class BodyCareMenu {
 
         int size = selectSize(sizes, prices);
         String scent = inputHelper.chooseOption("Select a body wash scent:", BODY_CARE_SCENTS);
-        return new BodyOil.BodyWash(size, scent);
+        return new BodyWash(size, scent);
     }
 
 
