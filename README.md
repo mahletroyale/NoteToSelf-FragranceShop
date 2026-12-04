@@ -23,6 +23,9 @@ The order total updates based on the products and customization options selected
 
 ### UML Class Diagram
 <img width="1140" height="504" alt="Screenshot 2026-12-03 at 9 21 43 PM" src="https://github.com/user-attachments/assets/2cb93b80-852d-4f30-ade2-8a9b7d016c74" />
+The diagram below shows how the console application is organized,
+including inheritance, interfaces, dependencies, and relationships
+between classes. 
 
 
 ### The Signature Collection
