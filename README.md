@@ -238,15 +238,6 @@ One creative part of this project was designing the product illustrations direct
 
 I also had to adjust the size of the product cards and illustrations because some of the products initially extended beyond the application window. This reminded me that an interface can look visually appealing while still being inconvenient to use if the layout is not designed carefully.
 
-### Live perfume engraving
-
-One feature I particularly enjoyed creating was the live perfume engraving preview. I wanted customers to see what their personalized bottle would look like before adding it to their order.
-
-The graphical interface uses a `DocumentListener` to detect changes in the engraving text field. Whenever the customer types or removes a character, the application updates the perfume's engraving information and repaints the bottle illustration.
-
-This allows the customer to see their name appear directly on the perfume bottle while also seeing the updated price.
-
-It helped me understand event-driven programming and how a graphical application can respond immediately to user actions instead of waiting for the customer to complete an entire menu selection.
 
 ### Risks and future improvements
 
