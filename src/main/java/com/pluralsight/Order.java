@@ -26,11 +26,7 @@ public class Order {
 
     public BigDecimal getTotal() {
 
-        BigDecimal total = BigDecimal.ZERO;
-        for (Product product : products) {
-            total = total.add(product.getPrice());
-        }
-        return total;
+        return products.stream().map(product -> product.getPrice()).reduce(BigDecimal.ZERO, (total, price) -> total.add(price));
     }
 
 
