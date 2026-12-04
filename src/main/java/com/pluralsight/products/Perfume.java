@@ -14,7 +14,7 @@ public class Perfume extends Product {
 
     // Constructor for custom perfume
     public Perfume(int size, String fragranceFamily) {
-        this("Custom products.BodyOil.Perfume", size, fragranceFamily);
+        this("Custom Perfume", size, fragranceFamily);
     }
 
     // Constructor for named perfumes
@@ -86,15 +86,10 @@ public class Perfume extends Product {
     }
 
     public void addNote(FragranceNote newNote) {
-
         for (FragranceNote existingNote : notes) {
-
-            if (existingNote.getName().equalsIgnoreCase(newNote.getName())
-                    && existingNote.getType().equalsIgnoreCase(newNote.getType())) {
-
+            if (existingNote.getName().equalsIgnoreCase(newNote.getName()) && existingNote.getType().equalsIgnoreCase(newNote.getType())) {
                 int newQuantity = existingNote.getQuantity() + newNote.getQuantity();
                 existingNote.setQuantity(newQuantity);
-
                 return;
             }
         }

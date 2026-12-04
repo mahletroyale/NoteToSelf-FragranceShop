@@ -65,7 +65,6 @@ public class BodyCareMenu {
                 return null;
 
             } else {
-
                 System.out.println("Invalid selection. Please try again.");
             }
         }
