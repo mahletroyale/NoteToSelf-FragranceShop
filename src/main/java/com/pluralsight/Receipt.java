@@ -10,58 +10,68 @@ import java.time.format.DateTimeFormatter;
 public class Receipt {
 
     public String saveReceipt(Order order) throws IOException {
-        if (order.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Cannot save an empty order.");
+
+        // Create receipts folder if it does not exist
+        File folder = new File("receipts");
+
+        if (!folder.exists()) {
+            folder.mkdirs();
         }
 
+        // Get the current date and time
+        LocalDateTime currentDateTime = LocalDateTime.now();
 
 
-        File receiptsFolder = new File("receipts");
-        if (!receiptsFolder.exists()) {
-            if (!receiptsFolder.mkdirs()) {
-                throw new IOException("Could not create receipts folder.");
-            }
-        }
-
-
-
-        LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter fileFormatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
-        DateTimeFormatter receiptFormatter = DateTimeFormatter.ofPattern("MMMM dd, yyyy - hh:mm:ss a");
-        String fileName = now.format(fileFormatter) + ".txt";
-        File receiptFile = new File(receiptsFolder, fileName);
+
+        String fileName = currentDateTime.format(fileFormatter) + ".txt";
+
+        File receiptFile = new File(folder, fileName);
+
+        // Prevent existing receipts from being overwritten
         if (!receiptFile.createNewFile()) {
-            throw new IOException("com.pluralsight.Receipt already exists. Please retry.");
+            throw new IOException("Receipt already exists. Please retry.");
         }
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(receiptFile))) {
-            writer.write(
-                    "================================");
+        // Format the date displayed inside the receipt
+        DateTimeFormatter dateFormatter =
+                DateTimeFormatter.ofPattern("MMMM dd, yyyy - hh:mm a");
 
-            writer.newLine();
-            writer.write("         NOTE TO SELF");
-            writer.newLine();
-            writer.write(
-                    "Because no one should smell exactly like you.");
+        // Write the receipt
+        try (BufferedWriter writer =
+                     new BufferedWriter(new FileWriter(receiptFile))) {
 
-            writer.newLine();
-            writer.write(
-                    "================================");
-
-            writer.newLine();
-            writer.write("Date: " + now.format(receiptFormatter));
-
-            writer.newLine();
-            writer.newLine();
-            writer.write(order.getSummary());
-            writer.newLine();
+            writer.write("========================================");
             writer.newLine();
 
-            writer.write("Thank you for shopping with Note to Self!");
+            writer.write("          N O T E  T O  S E L F");
             writer.newLine();
 
             writer.write("Your scent. Your story. Your signature.");
+            writer.newLine();
+
+            writer.write("========================================");
+            writer.newLine();
+            writer.newLine();
+
+            writer.write("Date: "
+                    + currentDateTime.format(dateFormatter));
+
+            writer.newLine();
+            writer.newLine();
+
+            writer.write(order.getSummary());
+
+            writer.newLine();
+            writer.newLine();
+            writer.write("========================================");
+            writer.newLine();
+            writer.write("Thank you for shopping with Note to Self!");
+            writer.newLine();
+            writer.write("Because no one should smell exactly like you.");
+            writer.newLine();
+
+            writer.write("========================================");
         }
 
         return receiptFile.getPath();

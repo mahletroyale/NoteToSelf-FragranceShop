@@ -40,7 +40,6 @@ public class UserInterface {
 
             int choice = inputHelper.readInt(0, 1);
             switch (choice) {
-
                 case 1:
 
                     Order order = new Order();

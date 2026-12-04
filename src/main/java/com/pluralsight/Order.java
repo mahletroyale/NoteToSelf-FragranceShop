@@ -45,7 +45,6 @@ public class Order {
             for (Product product : products) {
                 summary.append(itemNumber).append(") ").append(product).append("\n");
                 summary.append("--------------------------------\n");
-
                 itemNumber++;
             }
         }
