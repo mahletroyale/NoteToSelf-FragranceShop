@@ -52,17 +52,6 @@ Regular fragrance notes are included at no additional cost. Each premium note co
 
 Fragrance strength does not currently affect the price.
 
-## Running it in IntelliJ
-
-1. Open the `NoteToSelf-FragranceShop` folder in IntelliJ IDEA.
-2. Set the project JDK to match the Java version configured in `pom.xml` (currently **Java 27**).
-3. To run the console application, open `src/main/java/com/pluralsight/FragranceShop.java`.
-4. Run the `main()` method in `FragranceShop` — **not** the default `org.example.Main` file.
-5. To run the graphical storefront instead, open `src/main/java/com/pluralsight/gui/Interface.java` and run its `main()` method.
-
-The two versions run independently, so there is no need to change `FragranceShop.java` to launch the graphical interface.
-
-Make sure the **working directory** in your Run Configuration is the project's root folder (`NoteToSelf-FragranceShop`). The app uses a relative path when saving receipts.
 
 ### Menus at a glance
 
@@ -214,7 +203,7 @@ I also realized that the word quantity could be confusing when a customer was se
 
 Similarly, I included explanations of fragrance strengths and a recommendation for customers who are not familiar with perfume terminology. These changes taught me that the wording of a prompt is just as important as whether the code accepts the correct input.
 
-### Object-oriented programming and code organization
+### OOP concepts and code organization
 
 One of the biggest challenges was figuring out how the different classes should relate to one another. At first, it was tempting to put everything related to a product in one place. However, perfumes and body-care products have different customization options, and I wanted the code to reflect those differences without repeating the same logic unnecessarily.
 
@@ -238,17 +227,6 @@ One creative part of this project was designing the product illustrations direct
 
 I also had to adjust the size of the product cards and illustrations because some of the products initially extended beyond the application window. This reminded me that an interface can look visually appealing while still being inconvenient to use if the layout is not designed carefully.
 
-
-### Risks and future improvements
-
-Because the current order is stored in memory, closing the application before checkout means the customer loses their selections.
-
-Receipts are also stored locally as text files, which could be accidentally edited or deleted. Since receipt names use timestamps accurate to the second, two receipts generated in the same second could potentially have the same name. The current code detects this and asks the customer to retry rather than overwriting an existing receipt.
-
-If I continued developing this application, I would explore using a database to store products, customer information, and completed orders more reliably. I would also introduce unique order IDs and allow customers to remove individual products from their shopping bag without having to cancel their entire order.
-
-
-The application currently simulates the shopping and checkout experience. It does not process real payments or manufacture fragrances.
 
 ### What I learned
 
