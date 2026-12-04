@@ -21,6 +21,10 @@ The project has both a console application and a graphical user interface (GUI) 
 
 The order total updates based on the products and customization options selected. In the console version, the order summary only appears after a product has been added.
 
+### UML Class Diagram
+<img width="1140" height="504" alt="Screenshot 2026-12-03 at 9 21 43 PM" src="https://github.com/user-attachments/assets/2cb93b80-852d-4f30-ade2-8a9b7d016c74" />
+
+
 ### The Signature Collection
 
 | Perfume | Fragrance Family | Signature Notes | Starting Price (30 mL) |
