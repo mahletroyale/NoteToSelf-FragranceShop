@@ -47,6 +47,18 @@ Regular fragrance notes are included at no additional cost. Each premium note co
 
 Fragrance strength does not currently affect the price.
 
+## Running it in IntelliJ
+
+1. Open the `NoteToSelf-FragranceShop` folder in IntelliJ IDEA.
+2. Set the project JDK to match the Java version configured in `pom.xml` (currently **Java 27**).
+3. To run the console application, open `src/main/java/com/pluralsight/FragranceShop.java`.
+4. Run the `main()` method in `FragranceShop` — **not** the default `org.example.Main` file.
+5. To run the graphical storefront instead, open `src/main/java/com/pluralsight/gui/Interface.java` and run its `main()` method.
+
+The two versions run independently, so there is no need to change `FragranceShop.java` to launch the graphical interface.
+
+Make sure the **working directory** in your Run Configuration is the project's root folder (`NoteToSelf-FragranceShop`). The app uses a relative path when saving receipts.
+
 
 ### Menus at a glance
 
